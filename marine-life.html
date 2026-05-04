@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BLUE LAGOON - MARINE LIFE</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="./assets/Images/logo.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Syne:wght@400..800&disblay=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="marine-life.css">
+</head>
+<style>
+    * {
+        font-family: "Outfit", sans-serif;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: "Outfit", sans-serif;
+    }
+</style>
+
+<body>
+
+
+    <!-- ===============================
+                HEADER START
+    =============================== -->
+    <div class="header-wrapper">
+        <header class="modern-header">
+            <div class="logo-container">
+                <img src="./assets/Images/logo.png" alt="" srcset="">
+            </div>
+
+            <div class="menu-toggle" id="menu-btn">
+                <span class="menu-text">Menu</span>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <div class="sidebar-overlay" id="overlay"></div>
+
+    <nav class="bento-sidebar" id="sidebar">
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="./marine-life.html">Marine Life</a></li>
+            <li><a href="./gallery.html">Galllery</a></li>
+            <li><a href="./events.html">Events</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./booking.html">Book Online</a></li>
+            <li><a href="./Contact.html">Contact</a></li>
+            <li><a href="./404.html">404</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="./signup.html" class="cta-btn">Start a Journey</a>
+        </div>
+    </nav>
+    <!-- ===============================
+                HEADER END
+    =============================== -->
+
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container">
+        <section class="intro-section">
+            <h1 class="main-heading" style="opacity: 0;color: white; transform: translateY(30px);">Meet the Residents of The Lagoon</h1>
+            <p class="intro-paragraph" style="opacity: 0; transform: translateY(30px);">
+                From the vibrant, bustling communities of the tropical coral reefs to the silent, majestic predators of the deep ocean, The Blue Lagoon is a safe haven for aquatic life. We pride ourselves on our world-class breeding programs and our commitment to providing
+                naturalistic habitats. Explore our diverse ecosystem.
+            </p>
+        </section>
+
+        <section class="stacking-cards-wrapper">
+            <div class="stack-card" style="top: 100px;">
+                <div class="card-header">
+                    <h2>Sand Tiger Shark</h2>
+                </div>
+                <div class="card-content">
+                    <div class="animal-info">
+                        <p><strong>Category:</strong> Sharks</p>
+                        <p><strong>Scientific Name:</strong> <em>Carcharias taurus</em></p>
+                        <p><strong>Habitat:</strong> Deep Ocean</p>
+                        <p><strong>Diet:</strong> Carnivorous</p>
+                        <p><strong>Status:</strong> <span class="badge vulnerable">Vulnerable</span></p>
+                    </div>
+                    <div class="animal-image">
+                        <img src="https://images.unsplash.com/photo-1560275619-4662e36fa65c?w=600&q=80" alt="Sand Tiger Shark">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-card" style="top: 130px;">
+                <div class="card-header">
+                    <h2>Giant Manta Ray</h2>
+                </div>
+                <div class="card-content">
+                    <div class="animal-info">
+                        <p><strong>Category:</strong> Rays</p>
+                        <p><strong>Scientific Name:</strong> <em>Mobula birostris</em></p>
+                        <p><strong>Habitat:</strong> Tropical Reefs</p>
+                        <p><strong>Diet:</strong> Plankton</p>
+                        <p><strong>Status:</strong> <span class="badge endangered">Endangered</span></p>
+                    </div>
+                    <div class="animal-image">
+                        <img src="https://cdn.oceanographicmagazine.com/wp-content/uploads/2020/12/07103429/Giant-manta-2-scaled.jpg" alt="Giant Manta Ray">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-card" style="top: 160px;">
+                <div class="card-header">
+                    <h2>Green Sea Turtle</h2>
+                </div>
+                <div class="card-content">
+                    <div class="animal-info">
+                        <p><strong>Category:</strong> Turtles</p>
+                        <p><strong>Scientific Name:</strong> <em>Chelonia mydas</em></p>
+                        <p><strong>Habitat:</strong> Coastal Waters</p>
+                        <p><strong>Diet:</strong> Herbivorous</p>
+                        <p><strong>Status:</strong> <span class="badge endangered">Endangered</span></p>
+                    </div>
+                    <div class="animal-image">
+                        <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600&q=80" alt="Green Sea Turtle">
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-card" style="top: 190px;">
+                <div class="card-header">
+                    <h2>Bottlenose Dolphin</h2>
+                </div>
+                <div class="card-content">
+                    <div class="animal-info">
+                        <p><strong>Category:</strong> Mammals</p>
+                        <p><strong>Scientific Name:</strong> <em>Tursiops truncatus</em></p>
+                        <p><strong>Habitat:</strong> Open Ocean</p>
+                        <p><strong>Diet:</strong> Carnivorous</p>
+                        <p><strong>Status:</strong> <span class="badge safe">Least Concern</span></p>
+                    </div>
+                    <div class="animal-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRclORke4pAH5PShtVBhfGfE5jsEidwMrssyQ&s" alt="Bottlenose Dolphin">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- ===============================
+                FOOTER START
+    =============================== -->
+
+    <div class="bl-footer-wrapper">
+        <footer class="bl-footer">
+
+            <div class="bl-ftr-bg">
+                <img src="https://i.pinimg.com/originals/58/5d/5c/585d5c22dbdd190f81be4a09ba743463.gif" alt="" srcset="">
+            </div>
+
+            <div class="bl-top-grid">
+                <div class="bl-col bl-brand-col">
+                    <h3 class="bl-heading">Give Feedback ™</h3>
+                    <form class="bl-subscribe" onsubmit="event.preventDefault();">
+                        <input type="email" placeholder="Fix the Pipeline" class="bl-input" required>
+                        <button type="submit" class="bl-btn">Submit</button>
+                    </form>
+                    <div class="bl-socials">
+                        <a href="https://www.instagram.com/raman2409e/" class="bl-social-link"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/raman-mukesh-6431982a4/" class="bl-social-link"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/xrmortal1212" class="bl-social-link"><i
+                                class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="bl-col">
+                    <h4 class="bl-heading">Explore</h4>
+                    <a href="./gallery" class="bl-link">Gallery</a>
+                    <a href="./marine-life" class="bl-link">Marine Life</a>
+                    <a href="./booking" class="bl-link">Booking</a>
+                    <a href="./events" class="bl-link">Events</a>
+                </div>
+
+                <div class="bl-col">
+                    <h4 class="bl-heading">Additional</h4>
+                    <a href="./sign-up" class="bl-link">Sign up</a>
+                    <a href="./404" class="bl-link">404</a>
+                </div>
+
+                <div class="bl-col">
+                    <h4 class="bl-heading">Quick Links</h4>
+                    <a href="./about-us" class="bl-link">About us</a>
+                    <a href="./contact" class="bl-link">Contact</a>
+                </div>
+            </div>
+
+            <div class="bl-bottom-text">
+                <img src="./assets/Images/logo.png" alt="logo" class="bl-giant-title" />
+            </div>
+
+        </footer>
+    </div>
+
+    <!-- ===============================
+                FOOTER END
+    =============================== -->
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const overlay = document.getElementById('overlay');
+    let isMenuOpen = false;
+
+    // GSAP Timeline setup
+    const tl = gsap.timeline({
+        paused: true,
+        reversed: true
+    });
+
+    // 1. Overlay Fade In
+    tl.to(overlay, {
+        opacity: 1,
+        pointerEvents: "auto",
+        duration: 0.3,
+        ease: "power2.inOut"
+    }, 0); // Start at 0 seconds
+
+    // 2. Sidebar Slide & Bounce In
+    tl.to("#sidebar", {
+        x: "0%",
+        duration: 0.6,
+        ease: "back.out(1.2)" // Premium bounce effect
+    }, "-=0.1"); // Start slightly before overlay finishes
+
+    // 3. Staggered Links Animation
+    tl.to(".nav-links li", {
+        y: 0,
+        opacity: 1,
+        duration: 0.4,
+        stagger: 0.08,
+        ease: "power3.out"
+    }, "-=0.3");
+
+    // Toggle Function
+    function toggleMenu() {
+        isMenuOpen = !isMenuOpen;
+        menuBtn.classList.toggle('active');
+
+        if (isMenuOpen) {
+            tl.play(); // Yahan 'blay()' ki jagah 'play()' aayega
+        } else {
+            tl.reverse();
+        }
+    }
+
+    // Event Listeners
+    menuBtn.addEventListener('click', toggleMenu);
+    overlay.addEventListener('click', toggleMenu); // Click outside to close //
+
+    // Register ScrollTrigger plugin
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Header animation jab feature section start ho
+    gsap.to(".modern-header", {
+        scrollTrigger: {
+            trigger: ".stack-section",
+            start: "top 80px", // Jab feature section header ke paas pahuche
+            toggleActions: "play none none reverse" // Upar aane pe wapis transparent ho jaye
+        },
+        backgroundColor: "transparent",
+        borderBottom: "1px solid rgba(255, 255, 255, 0.1)", // Optional: halka sa border
+        duration: 0.3,
+        ease: "power2.out"
+    });
+</script>
+<script src="marine-life.js"></script>
+<script src="footer.js"></script>
+
+</html>

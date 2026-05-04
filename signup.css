@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+
+/* LEFT SIDE */
+
+.left {
+    width: 50%;
+    background: radial-gradient(circle at 25% 20%, #1a88a3, #0b313d);
+    color: white;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left h1 {
+    font-size: 50px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.left p {
+    margin-top: 15px;
+    color: #cfcfcf;
+    font-size: 14px;
+    max-width: 320px;
+}
+
+
+/* STEPS */
+
+.steps {
+    display: flex;
+    gap: 15px;
+    margin-top: 60px;
+}
+
+
+/* CARD */
+
+.step {
+    flex: 1;
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #dcdcdc;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+
+/* ACTIVE CARD */
+
+.step.active {
+    background: #fff;
+    color: #000;
+}
+
+
+/* NUMBER CIRCLE */
+
+.num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* RIGHT SIDE */
+
+.right {
+    width: 50%;
+    background: #060606;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form {
+    width: 360px;
+    color: white;
+}
+
+.form h2 {
+    text-align: center;
+    font-size: 22px;
+}
+
+.form p {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin: 10px 0 18px;
+}
+
+
+/* SOCIAL */
+
+.social {
+    display: flex;
+    gap: 10px;
+}
+
+.social button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #222;
+    background: #111;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* OR */
+
+.or {
+    text-align: center;
+    color: #666;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+
+/* LABEL */
+
+label {
+    font-size: 12px;
+    color: #aaa;
+    display: block;
+    margin-top: 10px;
+}
+
+
+/* INPUT */
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #1f1f1f;
+    background: #111;
+    color: white;
+}
+
+
+/* ROW */
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* PASSWORD */
+
+.pass {
+    position: relative;
+}
+
+.pass i {
+    position: absolute;
+    right: 12px;
+    top: 62%;
+    transform: translateY(-50%);
+    color: #777;
+    cursor: pointer;
+}
+
+
+/* NOTE */
+
+.note {
+    font-size: 11px;
+    color: #666;
+    margin-top: 5px;
+}
+
+
+/* BUTTON */
+
+.signup {
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #777;
+}
+
+.footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* =======================================
+    RESPONSIVE QUERIES (TABLET & MOBILE)
+======================================= */
+
+
+/* Tablet Screens */
+
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        /* Taki choti screen pe scroll ho sake */
+    }
+    .left,
+    .right {
+        width: 100%;
+    }
+    .left {
+        padding: 20% 40px;
+    }
+    .right {
+        padding: 60px 20px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 600px) {
+    .left {
+        padding: 25% 20px;
+    }
+    .left h1 {
+        font-size: 36px;
+    }
+    .left p {
+        max-width: 100%;
+    }
+    .steps {
+        flex-direction: column;
+        /* Cards ko vertical stack karne ke liye */
+        margin-top: 40px;
+    }
+    .form {
+        width: 100%;
+        max-width: 360px;
+        /* Mobile par width adjust karne ke liye */
+    }
+    .row {
+        flex-direction: column;
+        /* First/Last name ko ek ke neeche ek laane ke liye */
+        gap: 0;
+    }
+    .social {
+        flex-direction: column;
+        /* Google aur Apple buttons ko vertical karne ke liye */
+    }
+}

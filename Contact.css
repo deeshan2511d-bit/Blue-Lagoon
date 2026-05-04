@@ -1,0 +1,631 @@
+/* Fonts already imported in your project ideally (Outfit, Playfair) */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Special+Gothic+Condensed+One&family=Syne:wght@400..800&display=swap');
+
+/* =======================================
+   ROOT VARIABLES (AQUA COLOR PALETTE)
+   ======================================= */
+
+ :root {
+    --bg-light-water: #f4f9f9;
+    /* Main light background */
+    --text-dark-navy: #262625;
+    /* Main text & dark elements */
+    --text-pure-black: #262625;
+    /* Super dark text (Say hi) */
+    --text-white: #ffffff;
+    /* Card background & text */
+    --aqua-neon: #00aefe;
+    /* Primary Cyan/Neon Blue */
+    --aqua-deep: #4facfe;
+    /* Deep Ocean Blue */
+    --aqua-teal: #a1c4fd;
+    /* Light Teal Support Color */
+    --border-light: #b8cdd1;
+    /* Inputs border */
+    --text-placeholder: #7a9499;
+    /* Form placeholder text */
+    --border-star-pill: rgba(116, 116, 116, 0.4);
+    --shadow-cyan: rgba(0, 242, 254, 0.2);
+}
+
+
+/* =======================================
+   BASE STYLES
+   ======================================= */
+
+.aq-contact-section {
+    background-color: var(--bg-light-water);
+    padding: 100px 5%;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-dark-navy);
+    position: relative;
+    overflow: hidden;
+}
+
+.aq-contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =======================================
+   OCEAN WATER BLOBS (BACKGROUND)
+   ======================================= */
+
+.ocean-blobs-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.5;
+    animation: floatWater 15s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 60vw;
+    height: 60vw;
+    max-width: 700px;
+    max-height: 700px;
+    background: var(--aqua-neon);
+    top: -10%;
+    left: -10%;
+}
+
+.blob-2 {
+    width: 50vw;
+    height: 50vw;
+    max-width: 600px;
+    max-height: 600px;
+    background: var(--aqua-deep);
+    bottom: -10%;
+    right: -10%;
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 40vw;
+    height: 40vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: var(--aqua-teal);
+    top: 30%;
+    left: 20%;
+    animation-duration: 18s;
+    animation-delay: -2s;
+}
+
+.blob-4 {
+    width: 40vw;
+    height: 40vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: var(--aqua-deep);
+    top: 10%;
+    right: -10%;
+    animation-duration: 18s;
+    animation-delay: -2s;
+}
+
+@keyframes floatWater {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(50px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-40px, 40px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 50px) scale(1.05);
+    }
+}
+
+
+/* =======================================
+   STRETCHABLE ELASTIC STRING
+   ======================================= */
+
+.elastic-string-wrapper {
+    width: 100%;
+    height: 80px;
+    /* Yeh invisible hover box ki height hai jahan se string pakad mein aayegi */
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: grab;
+    /* Mouse pointer change hoga */
+    margin: 20px 0;
+    /* Thodi space upar aur neeche */
+    z-index: 5;
+}
+
+.elastic-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    /* Pointer events wrapper par rahenge, SVG par nahi */
+}
+
+.elastic-path {
+    stroke: var(--text-dark-navy);
+    /* Aap isko var(--border-light) bhi kar sakte ho */
+    stroke-width: 2px;
+    fill: none;
+    transition: stroke 0.3s ease;
+}
+
+
+/* Jab hover karein toh color thoda aqua ho jaye (optional) */
+
+
+/* =======================================
+   STAR BADGE
+   ======================================= */
+
+.star {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-bottom: 50px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--border-star-pill);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-pure-black);
+    letter-spacing: 0.02em;
+}
+
+.star img {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 50%;
+    animation: rotate 4s linear infinite;
+    transition: 0.3s ease;
+}
+
+.star:hover img {
+    animation: paused rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =======================================
+   PINNED SCROLL TEXT STYLING
+   ======================================= */
+
+.aq-text-pin-wrapper {
+    min-height: 100vh;
+    display: flex;
+    font-family: "Roboto Condensed", sans-serif;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.aq-scroll-reveal-text {
+    text-align: center;
+    max-width: 1300px;
+    width: 100%;
+    /* Line height theek ki hai taa ke words overlap na karein */
+    line-height: 1;
+}
+
+.say-hi {
+    /* Flexbox magic - yeh text aur image ko ekdum center aur seedha rakhega */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 15px;
+    /* Vertical gap 15px, Horizontal gap 30px */
+    margin-bottom: 15px;
+    /* Har line ke beech ka fasla */
+    font-size: clamp(6rem, 10vw, 12rem);
+    /* Size thoda set kiya hai */
+    font-weight: 700;
+    color: var(--text-pure-black);
+    font-family: "Roboto Condensed", sans-serif;
+    text-transform: uppercase;
+}
+
+.reveal-word {
+    opacity: 0;
+    transform: translateY(60px);
+    /* Thoda zyada neeche se reveal hoga */
+    will-change: opacity, transform;
+}
+
+
+/* =======================================
+   SCROLL REVEAL IMAGES & ANIMATIONS
+   ======================================= */
+
+.say-hi img {
+    height: 0.85em;
+    /* Text ki height ka exactly 85% */
+    width: auto;
+    border-radius: 50px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.rotate-img:hover {
+    animation: paused spinSlowly 4s linear infinite;
+}
+
+.say-hi img:hover {
+    animation: paused floatImage 4s linear infinite;
+}
+
+
+/* --- ANIMATIONS --- */
+
+.rotate-img {
+    animation: spinSlowly 5s linear infinite;
+    border-radius: 50% !important;
+}
+
+@keyframes spinSlowly {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.float-img {
+    animation: floatImage 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+    0% {
+        transform: translateY(0px) scale(1);
+    }
+    100% {
+        transform: translateY(-10px) scale(1.05) rotate(3deg);
+    }
+}
+
+
+/* =======================================
+   CONTACT SECTION (FORM & INFO)
+   ======================================= */
+
+.aq-contact-main-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 8vw;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin-bottom: 60px;
+    color: var(--text-dark-navy);
+    /* Animation ke liye zaroori properties */
+    position: relative;
+    display: inline-block;
+    /* Line ko sirf text ke neechay rakhne ke liye */
+}
+
+
+/* Hover Line ki Styling */
+
+.aq-contact-main-title::after {
+    content: '';
+    position: absolute;
+    width: 95%;
+    height: 6px;
+    /* Line ki thickness apne hisaab se adjust kar lena */
+    bottom: 5px;
+    /* Line ko text se thoda door rakhne ke liye */
+    left: 5%;
+    background-color: var(--text-dark-navy);
+    /* Line ka color */
+    /* Animation Logic */
+    transform: scaleX(0);
+    /* Shuru mein line invisible rahegi */
+    transform-origin: bottom right;
+    /* Wapas jaate waqt right side shrink hogi */
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+    /* Ekdam smooth modern feel */
+}
+
+
+/* Jab hover karein toh kya ho */
+
+.aq-contact-main-title:hover::after {
+    transform: scaleX(1);
+    /* Line poori show ho jayegi */
+    transform-origin: bottom left;
+    /* Aate waqt left side se grow hogi */
+}
+
+.aq-contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+
+/* --- LEFT SIDE: FORM --- */
+
+.aq-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.aq-form-group {
+    position: relative;
+    width: 100%;
+}
+
+.aq-form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: 10px 0;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--text-dark-navy);
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.aq-form-input::placeholder {
+    color: var(--text-placeholder);
+}
+
+.aq-form-input:focus {
+    border-bottom: 2px solid var(--aqua-neon);
+}
+
+.aq-form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.aq-contact-submit {
+    align-self: flex-start;
+    background-color: var(--text-dark-navy);
+    color: var(--aqua-neon);
+    border: none;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.aq-contact-submit:hover {
+    background-color: var(--aqua-neon);
+    color: var(--text-dark-navy);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px var(--shadow-cyan);
+}
+
+
+/* --- RIGHT SIDE: INFO CARD --- */
+
+.aq-contact-card {
+    background-color: var(--text-white);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(4, 15, 22, 0.08);
+}
+
+.aq-contact-card-top {
+    background-color: var(--text-dark-navy);
+    color: var(--text-white);
+    padding: 50px 30px;
+    text-align: center;
+    position: relative;
+}
+
+.aq-contact-card-top p {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.aq-contact-card-top span {
+    color: var(--aqua-neon);
+}
+
+.aq-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--aqua-neon);
+    border-radius: 50%;
+}
+
+.aq-dot-tl {
+    top: 15px;
+    left: 15px;
+}
+
+.aq-dot-tr {
+    top: 15px;
+    right: 15px;
+}
+
+.aq-dot-bl {
+    bottom: 15px;
+    left: 15px;
+}
+
+.aq-dot-br {
+    bottom: 15px;
+    right: 15px;
+}
+
+.aq-contact-card-bottom {
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.aq-info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.aq-info-icon {
+    width: 45px;
+    height: 45px;
+    background-color: var(--text-dark-navy);
+    color: var(--aqua-neon);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.aq-info-item:hover .aq-info-icon {
+    transform: scale(1.1) rotate(5deg);
+    background-color: var(--aqua-neon);
+    color: var(--text-dark-navy);
+}
+
+.aq-info-text {
+    font-size: 16px;
+    color: var(--text-dark-navy);
+    font-weight: 500;
+}
+
+
+/* =======================================
+   RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+
+/* Tablet & Smaller Laptops */
+
+@media (max-width: 992px) {
+    .aq-contact-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .aq-contact-main-title {
+        font-size: 60px;
+        text-align: center;
+        display: block;
+    }
+    .aq-contact-main-title::after {
+        left: 0;
+        width: 100%;
+    }
+    .aq-contact-card {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    .say-hi {
+        gap: 10px 15px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .aq-contact-section {
+        padding: 60px 20px;
+    }
+    .aq-contact-main-title {
+        font-size: 45px;
+        margin-bottom: 40px;
+    }
+    .star {
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+        padding: 6px 15px;
+    }
+    /* Scaling down the giant text and images for mobile */
+    .say-hi {
+        font-size: clamp(3rem, 12vw, 4.5rem);
+        gap: 10px;
+    }
+    .aq-contact-form {
+        gap: 30px;
+    }
+    .aq-contact-card-top {
+        padding: 40px 20px;
+    }
+    .aq-contact-card-top p {
+        font-size: 16px;
+    }
+    .aq-contact-card-bottom {
+        padding: 30px 20px;
+    }
+}
+
+
+/* Small Mobile Screens (Phones) */
+
+@media (max-width: 480px) {
+    .aq-contact-section {
+        padding: 40px 15px;
+    }
+    .aq-contact-main-title {
+        font-size: 36px;
+    }
+    .say-hi {
+        font-size: 2.5rem;
+        gap: 8px;
+    }
+    .say-hi img {
+        height: 0.8em;
+        /* Keeping image proportional but slightly smaller */
+    }
+    .aq-contact-submit {
+        width: 100%;
+        /* Button full width on small phones */
+        text-align: center;
+    }
+    .aq-info-item {
+        gap: 15px;
+    }
+    .aq-info-icon {
+        width: 40px;
+        height: 40px;
+    }
+    .aq-info-text {
+        font-size: 15px;
+    }
+}

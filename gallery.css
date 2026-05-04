@@ -1,0 +1,383 @@
+:root {
+    --bg-color: #E6E3DB;
+    /* Beige/Cream from reference */
+    --text-dark: #1A1A1A;
+    /* Near Black */
+    --accent-color: #0c566d;
+    /* Custom Blue/Green */
+    --slider-track: #1A1A1A;
+    --slider-fill: #273c49;
+    --card-radius: 20px;
+}
+
+
+/* =======================================
+   1. CONTAINER
+   ======================================= */
+
+.container {
+    max-width: 1400px;
+    margin: 5% auto;
+    padding: 80px 40px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.star {
+    /* Layout */
+    display: inline-flex;
+    /* flex + fit-content ka behtar alternative */
+    align-items: center;
+    gap: 10px;
+    /* Image aur text ke darmiyan perfect spacing */
+    width: fit-content;
+    margin-bottom: 50px;
+    /* Styling */
+    padding: 8px 20px;
+    /* Thodi zyada padding premium feel ke liye */
+    border-radius: 50px;
+    /* Fully rounded pill shape */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    /* Softer white border */
+    /* Typography */
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.02em;
+}
+
+.star img {
+    width: 22px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Boht zaroori: JPG ko spin karte waqt square dikhne se rokega */
+    /* Animation */
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =======================================
+   2. HEADER
+   ======================================= */
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+    gap: 40px;
+}
+
+.gallery-header h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.gallery-header p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #444;
+    max-width: 350px;
+    text-align: right;
+    padding-bottom: 10px;
+}
+
+
+/* =======================================
+   3. INTERACTIVE CONTROL ROW
+   ======================================= */
+
+.control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dynamic-title-wrapper {
+    flex: 1;
+    overflow: hidden;
+}
+
+.dynamic-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+
+/* Custom Slider Container */
+
+.slider-container {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.range-wrapper {
+    position: relative;
+    flex-grow: 1;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+
+/* Styling the Input Range */
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: var(--slider-track);
+    border-radius: 50px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+input[type="range"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: var(--progress);
+    background: white;
+    border-radius: 50px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* =======================================
+   Thumb (Image Slider Button) 
+   ======================================= */
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    margin-top: 0px;
+    /* Centers the thumb perfectly on the 24px track */
+    margin: 10px;
+    /* Clean border */
+    border-radius: 50%;
+    /* Makes the JPG perfectly round */
+    cursor: grab;
+    background-image: url("https://i.pinimg.com/736x/00/25/db/0025db8abe92b8189b1fe78f19727e6e.jpg");
+    background-size: cover;
+    /* Fill the whole circle */
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    /* Nice 3D shadow */
+    transform: rotate(var(--rotation, 0deg));
+    transition: transform 0.1s linear;
+}
+
+
+/* Firefox Support */
+
+input[type="range"]::-moz-range-thumb {
+    appearance: none;
+    width: 45px;
+    height: 45px;
+    border: 2px solid var(--bg-color);
+    border-radius: 50%;
+    margin: 5px;
+    background-image: url("https://i.pinimg.com/736x/00/25/db/0025db8abe92b8189b1fe78f19727e6e.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transform: rotate(var(--rotation, 0deg));
+    transition: transform 0.1s linear;
+}
+
+input[type="range"]::-webkit-slider-thumb:active,
+input[type="range"]::-moz-range-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.1) rotate(var(--rotation, 0deg));
+}
+
+.progress-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #555;
+    min-width: 100px;
+    text-align: right;
+}
+
+#progress-val {
+    color: #999;
+    font-weight: 700;
+}
+
+
+/* =======================================
+   4. BENTO GRID GALLERY (Pure Layout)
+   ======================================= */
+
+.gallery-wrapper {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.gallery-grid {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 300px;
+    gap: 16px;
+    width: 100%;
+}
+
+.gallery-grid.active {
+    display: grid;
+}
+
+.span-col-2 {
+    grid-column: span 2;
+}
+
+.span-row-2 {
+    grid-row: span 2;
+}
+
+.bento-item {
+    position: relative;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: #000;
+    width: 100%;
+    height: 100%;
+}
+
+.bento-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.85;
+    transition: transform 0.6s ease, opacity 0.4s ease;
+}
+
+.bento-item:hover img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.bento-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+
+/* =======================================
+   5. RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+/* Tablet & Smaller Laptops */
+@media (max-width: 1024px) {
+    .container {
+        padding: 60px 30px;
+    }
+    .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+    .gallery-header p {
+        text-align: left;
+        max-width: 100%; /* Pura space utilize karne ke liye */
+    }
+    .control-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+    }
+    .slider-container {
+        width: 100%;
+        max-width: 100%;
+    }
+    /* Tablet Bento Grid Adjustment (2 Columns) */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 280px;
+    }
+}
+
+/* Mobile Screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 20px;
+        margin: 0 auto;
+    }
+    .star {
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+    }
+    .slider-container {
+        flex-direction: column; /* Slider aur progress text ko stack karne ke liye */
+        align-items: stretch;
+        gap: 15px;
+    }
+    .progress-text {
+        text-align: left;
+        font-size: 0.85rem;
+    }
+}
+
+/* Small Mobile Screens (Phones) */
+@media (max-width: 600px) {
+    /* Mobile Grid Adjustment (1 Column) */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px; /* Mobile pe images ki height */
+    }
+    /* Reset all spans to prevent horizontal scrolling/breaking */
+    .span-col-2,
+    .span-row-2 {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+    .bento-caption {
+        font-size: 1rem;
+        padding: 30px 15px 15px;
+    }
+    input[type="range"] {
+        height: 20px; /* Mobile ke liye slider thoda sleek kar diya */
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+    }
+}

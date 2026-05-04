@@ -1,0 +1,273 @@
+/* =======================================
+           2. ANIMATED GRADIENT BLOBS
+           ======================================= */
+
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(to right, lightblue, #102a5c);
+    top: -100px;
+    left: -150px;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(to right, lightblue, #0b5a8a);
+    bottom: -50px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(50px, 100px) scale(1.1);
+    }
+    100% {
+        transform: translate(-50px, 50px) scale(0.9);
+    }
+}
+
+
+/* =======================================
+          3. MAIN LAYOUT & INTRO
+======================================= */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px 60px;
+    /* Top padding header ke liye */
+}
+
+.intro-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.main-heading {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: white;
+    /* initial GSAP state */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.intro-paragraph {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+    /* initial GSAP state */
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+
+/* Wrapper ko margin di hai taake scroll ke liye jagah milay */
+
+.stacking-cards-wrapper {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 0 20px 200px 20px;
+    /* Neechay 200px padding di hai taake aakhri card bhi scroll ho */
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    /* Cards ke darmiyan scrolling gap */
+}
+
+
+/* 🚀 STICKY MAGIC YAHAN HAI 🚀 */
+
+.stack-card {
+    position: sticky;
+    background: #141b25;
+    /* Dark ocean color */
+    border: 1px solid rgba(88, 88, 88, 0.425);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.5);
+    /* Upar ki taraf shadow banegi overlap ke waqt */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+
+/* Header Text */
+
+.card-header h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    margin: 0;
+    color: #ffffff;
+}
+
+
+/* Content Area */
+
+.card-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.animal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 1.2rem;
+    color: #b0b8c1;
+}
+
+.animal-info p {
+    margin: 0;
+}
+
+.animal-info strong {
+    color: #ffffff;
+}
+
+
+/* Image Styling */
+
+.animal-image {
+    flex: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 300px;
+}
+
+.animal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Badges */
+
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+    width: fit-content;
+    margin-top: 10px;
+}
+
+.badge.vulnerable {
+    background: #ffeb3b;
+    color: #333;
+}
+
+.badge.endangered {
+    background: #ff4c4c;
+    color: #fff;
+}
+
+.badge.safe {
+    background: #4caf50;
+    color: #fff;
+}
+
+
+/* =======================================
+    RESPONSIVE QUERIES (TABLET & MOBILE)
+======================================= */
+
+
+/* Tablet Screens */
+
+@media (max-width: 992px) {
+    .stacking-cards-wrapper {
+        gap: 50px;
+        padding-bottom: 150px;
+    }
+    .card-content {
+        gap: 25px;
+    }
+    .animal-image {
+        height: 250px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .container {
+        padding-top: 80px;
+    }
+    .stacking-cards-wrapper {
+        margin: 50px auto;
+        gap: 40px;
+        padding-bottom: 100px;
+    }
+    .stack-card {
+        padding: 25px;
+        gap: 20px;
+    }
+    .card-content {
+        flex-direction: column;
+    }
+    .animal-image {
+        height: 220px;
+        width: 100%;
+        order: -1;
+        /* Image ko text se upar lane ke liye */
+    }
+    .animal-info {
+        font-size: 1.05rem;
+        text-align: center;
+    }
+    .blob {
+        filter: blur(80px);
+        /* Performance ke liye blur thoda kam kiya */
+    }
+}
+
+
+/* Small Mobile Screens */
+
+@media (max-width: 480px) {
+    .container {
+        padding-top: 60px;
+    }
+    .stack-card {
+        padding: 20px;
+    }
+    .card-header h2 {
+        text-align: center;
+    }
+    .animal-image {
+        height: 180px;
+    }
+    .animal-info {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+    .badge {
+        margin: 10px auto 0;
+        /* Badge ko center karne ke liye */
+    }
+}

@@ -1,0 +1,502 @@
+/* =======================================
+                  GLOBAL & VARIABLES
+        ======================================= */
+
+ :root {
+    --bg-color: #000000;
+    --glass-bg: rgba(7, 19, 36, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --success-color: #10b981;
+    --text-main: #ffffff;
+    --text-muted: #b0b8c1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+
+/* Typography */
+
+.step-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-title i {
+    font-size: 1.2rem;
+}
+
+
+/* Reusable Glass Card */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+
+/* Buttons */
+
+.btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+}
+
+
+/* Form Inputs */
+
+.input-control {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-control:focus {
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+
+/* =======================================
+                  1. HERO SECTION
+        ======================================= */
+
+.booking-hero {
+    height: 60vh;
+    padding: 25vh 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, rgba(3, 10, 22, 0.6), var(--bg-color)), url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1920&q=80') center/cover;
+}
+
+.booking-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.badge i {
+    color: var(--success-color);
+}
+
+
+/* =======================================
+                  LAYOUT: MAIN + SIDEBAR
+        ======================================= */
+
+.booking-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.booking-main {
+    flex: 2;
+}
+
+.booking-sidebar {
+    flex: 1;
+    position: sticky;
+    top: 20px;
+}
+
+
+/* =======================================
+                  2. DATE & TIME
+        ======================================= */
+
+.time-slots {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.time-slot {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.time-slot:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.time-slot.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.time-slot.sold-out {
+    opacity: 0.4;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+
+/* =======================================
+                  3. TICKET SELECTION
+        ======================================= */
+
+.ticket-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.ticket-row:last-child {
+    border-bottom: none;
+}
+
+.ticket-info h4 {
+    font-size: 1.1rem;
+}
+
+.ticket-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ticket-price {
+    font-weight: 600;
+    color: var(--accent-cyan);
+    font-size: 1.1rem;
+}
+
+
+/* Quantity Counter */
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 5px;
+    border: 1px solid var(--glass-border);
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.qty-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.qty-input {
+    width: 30px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    outline: none;
+}
+
+
+/* =======================================
+                  4. ADD-ONS (UPSELLING)
+        ======================================= */
+
+.addon-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.addon-card:hover {
+    border-color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.addon-checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent-blue);
+    cursor: pointer;
+}
+
+
+/* =======================================
+                  5. ORDER SUMMARY SIDEBAR
+        ======================================= */
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.promo-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.promo-box input {
+    flex: 1;
+}
+
+.promo-btn {
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.promo-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.secure-note {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 15px;
+}
+
+.secure-note i {
+    color: var(--success-color);
+    margin-right: 5px;
+}
+
+
+/* =======================================
+                  6. PAYMENT GATEWAYS
+        ======================================= */
+
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.pay-method {
+    flex: 1;
+    text-align: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.5rem;
+}
+
+.pay-method:hover,
+.pay-method.active {
+    border-color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent-cyan);
+}
+
+
+/* =======================================
+   RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+
+/* Tablet & Smaller Laptops */
+
+@media (max-width: 992px) {
+    .booking-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .booking-sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+    }
+    .booking-hero {
+        height: auto;
+        padding: 150px 20px 80px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 15px;
+    }
+    .glass-card {
+        padding: 20px;
+    }
+    .trust-badges {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    .badge {
+        width: 100%;
+        justify-content: center;
+    }
+    .time-slots {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        display: grid;
+    }
+    .time-slot {
+        text-align: center;
+        padding: 10px;
+    }
+}
+
+
+/* Small Mobile Screens (Phones) */
+
+@media (max-width: 480px) {
+    .booking-hero h1 {
+        font-size: 2.2rem;
+    }
+    .ticket-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .ticket-info {
+        width: 100%;
+    }
+    .qty-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .promo-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .promo-btn {
+        width: 100%;
+    }
+    .payment-methods {
+        flex-direction: column;
+    }
+    .addon-card {
+        padding: 12px;
+    }
+}

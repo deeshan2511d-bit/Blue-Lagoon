@@ -1,0 +1,544 @@
+/* =======================================
+                  GLOBAL & UTILITIES
+        ======================================= */
+
+ :root {
+    --bg-color: #000000;
+    --glass-bg: rgba(7, 14, 26, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent-blue: #3b82f6;
+    --text-main: #ffffff;
+    --text-muted: #b0b8c1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+
+/* Section Titles */
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: center;
+    background: linear-gradient(to right, #ffffff, #a0b8d6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 50px;
+}
+
+
+/* Glassmorphism Reusable Class */
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Buttons */
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+}
+
+
+/* =======================================
+                  1. HERO SECTION
+        ======================================= */
+
+.events-hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1582967788606-a171c1080cb0?w=1920&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(3, 10, 22, 0.4), var(--bg-color));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+
+/* Filter Tool */
+
+.filter-bar {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    border-radius: 50px;
+    display: inline-flex;
+    gap: 10px;
+    border: 1px solid var(--glass-border);
+}
+
+.filter-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* =======================================
+                  2. DAILY ACTIVITIES
+        ======================================= */
+
+.daily-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.daily-card {
+    padding: 30px;
+    text-align: center;
+}
+
+.daily-icon {
+    font-size: 2.5rem;
+    color: var(--accent-blue);
+    margin-bottom: 20px;
+}
+
+.daily-time {
+    display: inline-block;
+    padding: 5px 15px;
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border-radius: 20px;
+    font-weight: 600;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+
+/* =======================================
+                  3. SPECIAL EVENTS CARDS
+        ======================================= */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.event-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.event-info {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-date {
+    color: var(--accent-blue);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.event-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.event-info p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.event-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+.event-price {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+
+/* =======================================
+                  4. EDUCATIONAL PROGRAMS
+        ======================================= */
+
+.edu-card {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 40px;
+    padding: 30px;
+}
+
+.edu-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.edu-img {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 300px;
+}
+
+.edu-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.edu-card:hover .edu-img img {
+    transform: scale(1.05);
+}
+
+.edu-text {
+    flex: 1;
+}
+
+.edu-text h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.edu-text p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* =======================================
+                  5. VENUE HIRE & FORM
+        ======================================= */
+
+.venue-container {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.venue-info {
+    flex: 1;
+}
+
+.venue-info ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.venue-info li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.venue-info i {
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+}
+
+.venue-form {
+    flex: 1;
+    padding: 40px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* =======================================
+                  6. FAQs & INFO
+        ======================================= */
+
+.faq-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.faq-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.faq-body {
+    max-height: 0;
+    padding: 0 20px;
+    color: var(--text-muted);
+    transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-item.active .faq-body {
+    padding: 0 20px 20px 20px;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+    color: var(--accent-blue);
+}
+
+
+/* =======================================
+   RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+
+/* Tablet & Smaller Laptops */
+
+@media (max-width: 992px) {
+    .edu-card,
+    .edu-card:nth-child(even) {
+        flex-direction: column;
+    }
+    .venue-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .filter-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .edu-img {
+        width: 100%;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 60px 0;
+        /* Padding kam ki taake mobile pe space bache */
+    }
+    .events-hero {
+        height: 60vh;
+    }
+    .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    .filter-btn {
+        font-size: 0.9rem;
+        padding: 8px 15px;
+    }
+    /* Grid adjustments to prevent horizontal scrolling */
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+    .daily-card {
+        padding: 20px;
+    }
+    .edu-card {
+        padding: 20px;
+        gap: 20px;
+    }
+    .edu-img {
+        height: 220px;
+    }
+    .edu-text h3 {
+        font-size: 1.5rem;
+    }
+    .edu-text p {
+        font-size: 1rem;
+    }
+    .venue-form {
+        padding: 25px 20px;
+        /* Form padding kam ki mobile ke liye */
+    }
+    .venue-info li {
+        font-size: 1rem;
+    }
+    .faq-header {
+        font-size: 1rem;
+        padding: 15px;
+    }
+}
+
+
+/* Small Mobile Screens (Phones) */
+
+@media (max-width: 480px) {
+    .btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+    .filter-bar {
+        border-radius: 20px;
+        padding: 15px;
+        flex-direction: column;
+        /* Buttons ko mobile pe vertical karne ke liye */
+        width: 100%;
+    }
+    .filter-btn {
+        width: 100%;
+        text-align: center;
+    }
+    .daily-grid {
+        grid-template-columns: 1fr;
+        /* Daily grid single column */
+    }
+    .event-img {
+        height: 180px;
+    }
+    .event-info {
+        padding: 20px;
+    }
+    .event-info h3 {
+        font-size: 1.3rem;
+    }
+    .event-price {
+        font-size: 1.1rem;
+    }
+}

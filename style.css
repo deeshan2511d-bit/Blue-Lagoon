@@ -1,0 +1,1355 @@
+/* =======================================
+    GLOBAL VARIABLES & RESET
+======================================= */
+
+:root {
+    /* Primary Accents */
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    /* Global Backgrounds & Borders */
+    --dark-bg: #000000;
+    /* Black kar diya */
+    --card-bg: rgba(255, 255, 255, 0.05);
+    /* Glass effect */
+    --border-glass: rgba(255, 255, 255, 0.15);
+    --text-muted: #cbd5e1;
+    /* BLOBS COLORS (Ocean Gradient Feel) */
+    --blob-surface: #83b8d4;
+    /* Layer 1 */
+    --blob-mid: #3e88b3;
+    /* Layer 2 */
+    --blob-deep: #396b8b;
+    /* Layer 3 */
+    --blob-trench: #365269;
+    /* Layer 4 */
+    --blob-abyss: #19283f;
+    /* Layer 5 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    /* Content blobs ke upar rahega */
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section-image {
+    width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+    margin-top: 30px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid #ffffff48;
+}
+
+.section-subtitle {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+
+/* =======================================
+    BUTTONS
+======================================= */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.4);
+}
+
+.btn-outline {
+    border: 1px solid var(--accent-cyan);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--accent-cyan);
+    color: #000;
+}
+
+
+/* =======================================
+    HERO SECTION
+======================================= */
+
+.hero-section {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* =======================================
+    STACKED SECTIONS & BLOBS LOGIC
+======================================= */
+
+.stack-section {
+    position: relative;
+    min-height: 100vh;
+    background-color: #000000;
+    /* SAB sections ab black hain */
+    box-shadow: 0px -20px 50px rgba(0, 0, 0, 0.6);
+    padding: 80px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    /* Taake blobs bahar na jayen */
+}
+
+
+/* Wavy Blobs Styling */
+
+
+/* =======================================
+    WAVY BLOBS (SINGLE ROW, DIFFERENT SIZES)
+======================================= */
+
+.blob1 {
+    position: absolute;
+    filter: blur(80px);
+    z-index: 0;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morphBlob 8s ease-in-out infinite alternate;
+    opacity: 0.6;
+    background-color: var(--blob-surface);
+}
+
+.blob2 {
+    position: absolute;
+    filter: blur(80px);
+    z-index: 0;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morphBlob 8s ease-in-out infinite alternate;
+    opacity: 0.6;
+    background-color: var(--blob-mid);
+}
+
+.blob3 {
+    position: absolute;
+    filter: blur(80px);
+    z-index: 0;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morphBlob 8s ease-in-out infinite alternate;
+    opacity: 0.6;
+    background-color: var(--blob-deep);
+}
+
+.blob4 {
+    position: absolute;
+    filter: blur(80px);
+    z-index: 0;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation: morphBlob 8s ease-in-out infinite alternate;
+    opacity: 0.6;
+    background-color: var(--blob-trench);
+}
+
+@keyframes morphBlob {
+    0% {
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        transform: scale(1) rotate(0deg);
+    }
+    100% {
+        border-radius: 60% 40% 30% 70% / 50% 60% 50% 40%;
+        transform: scale(1.1) rotate(15deg);
+    }
+}
+
+
+/* Blobs positioned in one horizontal row across the screen */
+
+
+/* Small Blob (Left) */
+
+
+/* =======================================
+    MASSIVE WAVY BLOBS (NO SEPARATION)
+======================================= */
+
+
+/* Small Blob (Left) */
+
+.blob-1 {
+    bottom: -15%;
+    left: -5%;
+    /* Thoda bahar nikala taake edge cover ho */
+    /* clamp(min-size, ideal-size-based-on-screen, max-size) */
+    width: clamp(600px, 50vw, 1200px);
+    height: clamp(500px, 40vw, 1000px);
+}
+
+
+/* Largest Blob (Center) */
+
+.blob-2 {
+    bottom: -20%;
+    /* Size bada hone ki wajah se thoda neeche kiya */
+    left: 20%;
+    width: clamp(800px, 80vw, 1800px);
+    height: clamp(400px, 30vw, 800px);
+    animation-delay: 2s;
+}
+
+
+/* Medium Blob (Right) */
+
+.blob-3 {
+    bottom: -15%;
+    right: -5%;
+    /* Thoda bahar nikala taake right edge cover ho */
+    width: clamp(700px, 60vw, 1400px);
+    height: clamp(400px, 30vw, 800px);
+    animation-delay: 4s;
+}
+
+
+/* =======================================
+    MODERN SECTION DESIGN (GLASSMORPHISM)
+======================================= */
+
+
+/* 1. Info Bar Modernization */
+
+.modern-info-bar {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 15px 30px !important;
+    margin-bottom: 50px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* 2. Welcome Card Modernization */
+
+.modern-welcome-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Glowing text effect for Title */
+
+.modern-title {
+    font-size: clamp(2.5rem, 5vw, 4rem) !important;
+    background: linear-gradient(to right, #ffffff, #a5f3fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    text-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Image Styling - Gives a 3D popping effect */
+
+.modern-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    margin: 30px 0;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.modern-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 50px rgba(6, 182, 212, 0.3);
+    /* Cyan glow on hover */
+}
+
+
+/* Paragraph styling */
+
+.modern-text {
+    font-size: 1.15rem !important;
+    color: #e2e8f0 !important;
+    max-width: 800px;
+    margin: 0 auto 30px !important;
+    line-height: 1.8 !important;
+}
+
+
+/* Customizing the outline button for this specific card */
+
+.modern-btn {
+    padding: 15px 40px !important;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.modern-btn:hover {
+    background: var(--accent-cyan) !important;
+    border-color: var(--accent-cyan) !important;
+    color: #000 !important;
+    transform: translateY(-3px);
+}
+
+
+/* Section Blob Colors */
+
+.bg-navy .blob {
+    background-color: var(--blob-surface);
+}
+
+.bg-black .blob {
+    background-color: var(--blob-mid);
+}
+
+.bg-slate .blob {
+    background-color: var(--blob-deep);
+}
+
+.bg-charcoal .blob {
+    background-color: var(--blob-trench);
+}
+
+.bg-deepblue .blob {
+    background-color: var(--blob-abyss);
+    opacity: 0.8;
+}
+
+
+/* Need slightly higher opacity for dark abyss color */
+
+
+/* Z-INDEX UTILITIES */
+
+.z-10 {
+    z-index: 10;
+}
+
+.z-11 {
+    z-index: 11;
+}
+
+.z-12 {
+    z-index: 12;
+}
+
+.z-13 {
+    z-index: 13;
+}
+
+.z-14 {
+    z-index: 14;
+}
+
+
+/* =======================================
+    SECTION-WISE INNER STYLING
+======================================= */
+
+
+/* 1. Welcome Section */
+
+.bg-navy .info-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bg-navy .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.bg-navy .info-item i {
+    color: #ffffff;
+    font-size: 1.2rem;
+}
+
+.bg-navy .welcome-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.bg-navy .welcome-content p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #e0f2fe;
+}
+
+
+/* =======================================
+    MODERN EXHIBITS CARDS (GLASSMORPHISM)
+======================================= */
+
+
+/* Grid Layout */
+
+.modern-attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Glassmorphism Card Style */
+
+.modern-attraction-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 32px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Smooth Bouncy Hover */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Card Hover Effects */
+
+.modern-attraction-card:hover {
+    transform: translateY(-15px);
+    border-color: rgba(6, 182, 212, 0.4);
+    /* Cyan border glow */
+    box-shadow: 0 20px 50px rgba(6, 182, 212, 0.15);
+    /* Cyan shadow glow */
+}
+
+
+/* Image Wrapper & Zoom Effect */
+
+.modern-img-wrapper {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+}
+
+.modern-attraction-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    /* Smooth image zoom */
+}
+
+.modern-attraction-card:hover .modern-attraction-img {
+    transform: scale(1.1);
+    /* Zooms in on hover */
+}
+
+
+/* Small Badge on Top of Image */
+
+.card-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* Card Content / Body */
+
+.modern-attraction-body {
+    padding: 35px 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.modern-attraction-body h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.modern-attraction-body p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+
+/* Modern Pill-Shaped Link Button */
+
+.modern-attraction-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--accent-cyan);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 12px 25px;
+    background: rgba(6, 182, 212, 0.1);
+    /* Light cyan background */
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 50px;
+    width: max-content;
+}
+
+
+/* Link Hover Animation */
+
+.modern-attraction-link:hover {
+    background: var(--accent-cyan);
+    color: #000;
+    gap: 15px;
+    /* Pushes the arrow further right */
+    box-shadow: 0 5px 15px rgba(6, 182, 212, 0.3);
+}
+
+.modern-attraction-link i {
+    transition: transform 0.3s ease;
+}
+
+
+/* 2. Exhibits Section */
+
+.bg-black .attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.bg-black .attraction-card {
+    background: rgba(15, 23, 42, 0.4);
+    /* Glassmorphism background */
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.4s;
+    /* Taki peeche ke blobs blur hoke dikhen */
+}
+
+.bg-black .attraction-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+}
+
+.bg-black .attraction-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.bg-black .attraction-body {
+    padding: 25px;
+}
+
+.bg-black .attraction-body h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.bg-black .attraction-body p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    color: #bae6fd;
+    line-height: 1.5;
+}
+
+.bg-black .attraction-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.bg-black .attraction-link:hover {
+    color: var(--accent-cyan);
+    gap: 10px;
+}
+
+
+/* 3. Shows Section */
+
+.bg-slate .shows-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.bg-slate .shows-desc {
+    color: #93c5fd;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.bg-slate .shows-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bg-slate .show-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.bg-slate .show-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(10px);
+}
+
+.bg-slate .show-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    min-width: 90px;
+}
+
+.bg-slate .show-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.bg-slate .show-info p {
+    font-size: 0.9rem;
+    color: #bfdbfe;
+    line-height: 1.5;
+}
+
+
+/* 4. Conservation Section */
+
+.bg-charcoal .conservation-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1583212292454-1fe6229603b7?w=1920&q=80') center/cover;
+    border-radius: 30px;
+    padding: 80px 40px;
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid var(--border-glass);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.bg-charcoal .conservation-banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.bg-charcoal .conservation-banner p {
+    font-size: 1.1rem;
+    max-width: 750px;
+    margin: 0 auto 30px;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+
+/* 5. Testimonials Section */
+
+.bg-deepblue .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.bg-deepblue .testimo-card {
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bg-deepblue .stars {
+    color: #fbbf24;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.bg-deepblue .testimo-text {
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.bg-deepblue .testimo-author {
+    font-weight: 600;
+    color: var(--accent-cyan);
+}
+
+
+/* =======================================
+    HERO SLIDER SPECIFIC CSS
+======================================= */
+
+
+/* (Tumhara purana code exactly yahan aayega) */
+
+.aq-hero-slider-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aq-hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.aq-hero-slide-active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.aq-hero-bg-text {
+    position: absolute;
+    font-size: clamp(3.5rem, 14vw, 12rem);
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 10px;
+    z-index: 1;
+    text-shadow: 0px 10px 30px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+}
+
+.aq-hero-image {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.aq-hero-subtitle {
+    position: absolute;
+    bottom: 25%;
+    z-index: 3;
+    font-size: 14px;
+    letter-spacing: 12px;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.aq-hero-nav-left {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 10;
+}
+
+.aq-hero-nav-left a {
+    font-size: 12px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+.aq-hero-nav-left a.aq-hero-active-link,
+.aq-hero-nav-left a:hover {
+    color: lightblue;
+}
+
+.aq-hero-nav-right {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+.aq-hero-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #555555;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.aq-hero-dot-active {
+    background-color: #ffffff;
+}
+
+.aq-hero-dot-active::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #379ee2;
+    border-radius: 50%;
+}
+
+.aq-hero-bottom-left-link,
+.aq-hero-bottom-right-link {
+    position: absolute;
+    bottom: 40px;
+    font-size: 13px;
+    color: #ffffff;
+    text-decoration: none;
+    z-index: 10;
+}
+
+.aq-hero-bottom-left-link {
+    left: 40px;
+}
+
+.aq-hero-bottom-right-link {
+    right: 40px;
+}
+
+
+/* =======================================
+    RESPONSIVE QUERIES
+======================================= */
+
+@media(max-width: 768px) {
+    .bg-slate .shows-grid {
+        grid-template-columns: 1fr;
+    }
+    .bg-navy .info-wrapper {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+    }
+    .bg-charcoal .conservation-banner {
+        padding: 40px 20px;
+    }
+    .blob {
+        filter: blur(50px);
+    }
+    /* Choti screen pe blur thoda kam */
+}
+
+
+/* =======================================
+    PAGE LOADER STYLES (PURE CSS)
+======================================= */
+
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #011C23;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: hideLoader 2s ease 3s forwards;
+}
+
+@keyframes hideLoader {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        z-index: -1;
+    }
+}
+
+.bl-loader {
+    width: 50vh;
+    height: auto;
+    max-width: 100%;
+    object-fit: cover;
+    animation: pulseLoader 2s infinite ease-in-out;
+}
+
+@keyframes pulseLoader {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* =======================================
+    MODERN DAILY SHOWS (GLASS CARDS)
+======================================= */
+
+.modern-shows-left {
+    padding-right: 20px;
+}
+
+
+/* Show Item Glass Card */
+
+.modern-show-item {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Hover Animation - Slides slightly right & glows */
+
+.modern-show-item:hover {
+    transform: translateX(15px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(6, 182, 212, 0.4);
+    box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Show Thumbnail Image */
+
+.show-thumb-wrapper {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.show-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.modern-show-item:hover .show-thumb {
+    transform: scale(1.15);
+    /* Zooms image on hover */
+}
+
+
+/* Show Details */
+
+.show-details {
+    flex-grow: 1;
+}
+
+.show-details h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.show-details p {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* Modern Time Badge */
+
+.show-time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(6, 182, 212, 0.15);
+    /* Light Cyan background */
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+
+/* Responsive adjustments for Shows */
+
+@media(max-width: 768px) {
+    .modern-show-item {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    .modern-show-item:hover {
+        transform: translateY(-10px);
+        /* Move up instead of right on mobile */
+    }
+    .show-thumb-wrapper {
+        width: 100%;
+        height: 150px;
+    }
+    .modern-shows-left {
+        text-align: center;
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+}
+
+
+/* =======================================
+    MODERN TESTIMONIALS (GLASS CARDS)
+======================================= */
+
+.modern-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+
+/* Glass Card Styling */
+
+.modern-testimo-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 40px 35px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Hover Lift & Glow */
+
+.modern-testimo-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(6, 182, 212, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Giant background quote icon */
+
+.quote-bg-icon {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.04);
+    /* Very faint white */
+    z-index: -1;
+}
+
+
+/* Glowing Stars */
+
+.modern-stars {
+    color: #fbbf24;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    display: flex;
+    gap: 4px;
+    filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.4));
+}
+
+
+/* Review Text */
+
+.modern-testimo-text {
+    font-style: italic;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    flex-grow: 1;
+    /* Pushes author box to the bottom */
+    margin-bottom: 30px;
+}
+
+
+/* Author Profile Box */
+
+.testimo-author-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+
+/* Author Avatar Image */
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* Author Details */
+
+.author-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.modern-testimo-author {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.modern-author-role {
+    font-size: 0.85rem;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+
+/* =======================================
+    RESPONSIVE QUERIES (TABLET & MOBILE)
+======================================= */
+
+
+/* Tablet Screens */
+
+@media (max-width: 992px) {
+    .bg-slate .shows-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    /* Global Section Adjustments */
+    .stack-section,
+    .section-padding {
+        padding: 50px 0;
+    }
+    /* 1. Info Bar (Header) */
+    .modern-info-bar {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px !important;
+        border-radius: 30px;
+    }
+    /* 2. Welcome Card */
+    .modern-welcome-card {
+        padding: 30px 20px;
+        border-radius: 30px;
+    }
+    .modern-image {
+        max-height: 250px;
+        margin: 20px 0;
+    }
+    /* 3. Featured Exhibits Grid */
+    .modern-attraction-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .modern-attraction-body {
+        padding: 25px 20px;
+    }
+    /* 4. Daily Shows */
+    .modern-shows-left {
+        text-align: center;
+        padding-right: 0;
+        margin-bottom: 30px;
+    }
+    .modern-show-item {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding: 20px;
+    }
+    .modern-show-item:hover {
+        transform: translateY(-10px);
+        /* Move up instead of right on mobile */
+    }
+    .show-thumb-wrapper {
+        width: 100%;
+        height: 180px;
+        margin-bottom: 10px;
+    }
+    /* 5. Conservation Banner */
+    .bg-charcoal .conservation-banner {
+        padding: 40px 20px;
+        border-radius: 20px;
+    }
+    .bg-charcoal .conservation-banner h2 {
+        font-size: 2rem;
+    }
+    /* 6. Testimonials */
+    .modern-testimonial-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .modern-testimo-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+    /* Blobs */
+    .blob {
+        filter: blur(50px);
+        /* Performance ke liye blur thoda kam kiya */
+    }
+}
+
+
+/* Very Small Mobile Screens */
+
+@media (max-width: 480px) {
+    /* Buttons full width on small screens */
+    .modern-btn,
+    .btn-primary,
+    .btn-outline {
+        padding: 12px 25px !important;
+        font-size: 0.9rem;
+        width: 100%;
+        text-align: center;
+    }
+    .modern-attraction-link {
+        width: 100%;
+    }
+    /* Testimonial Author profile center alignment */
+    .testimo-author-box {
+        flex-direction: column;
+        text-align: center;
+    }
+}

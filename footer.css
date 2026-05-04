@@ -1,0 +1,315 @@
+/* Reset & Base Setup */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0f0f0f;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --neon-yellow: #299bc9;
+    /* Neon button color */
+    --border-color: #333333;
+}
+
+
+/* Outer Wrapper (To match the light grey background in your image) */
+
+.bl-footer-wrapper {
+    background-color: var(--bg-dark);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* 1. Main Footer me relative position add karein taake image iske andar hi rahe */
+
+.bl-footer {
+    width: 100%;
+    max-width: auto;
+    padding: 70px 60px 40px 60px;
+    color: var(--text-main);
+    overflow: hidden;
+    position: relative;
+    /* Ye line add karni hai */
+    z-index: 10;
+    background-color: #0f1013;
+    /* Background dark zaroor dein warna transparent rahega */
+}
+
+
+/* 2. Background wrapper ki styling taake ye footer se chipak jaye */
+
+.bl-ftr-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Isko peeche rakhne ke liye */
+    pointer-events: none;
+    /* Taake image form ya links ko click hone se na roke */
+}
+
+
+/* 3. Image ki opacity aur fitting */
+
+.bl-ftr-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Ye image ko stretch hone se bachayega aur area fill karega */
+    opacity: 0.1;
+    /* Opacity apne hisaab se adjust kar lein (0.1 se 0.9 ke beech) */
+}
+
+
+/* 4. Baqi content ko image ke upar laane ke liye z-index 1 dedein */
+
+.bl-top-grid,
+.bl-bottom-text {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Top Grid Layout */
+
+.bl-top-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 100px;
+}
+
+
+/* Headings */
+
+.bl-heading {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+
+/* Links */
+
+.bl-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.bl-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    width: fit-content;
+}
+
+.bl-link:hover {
+    color: var(--text-main);
+    transform: translateX(5px);
+    /* Smooth slide right on hover */
+}
+
+
+/* Form Area */
+
+.bl-subscribe {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    max-width: 350px;
+}
+
+.bl-input {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px 15px;
+    color: var(--text-main);
+    flex: 1;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.bl-input::placeholder {
+    color: #666;
+}
+
+.bl-input:focus {
+    border-color: var(--neon-yellow);
+}
+
+.bl-btn {
+    background-color: var(--neon-yellow);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bl-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(209, 255, 39, 0.2);
+}
+
+
+/* Social Icons */
+
+.bl-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.bl-social-link {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.bl-social-link:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    border-color: var(--text-main);
+    transform: scale(1.1);
+}
+
+
+/* Giant Typography Area */
+
+.bl-bottom-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.bl-giant-title {
+    /* Using Playfair Display to match the elegant serif curves of 'parallel' */
+    /* Scales perfectly with screen size */
+    margin: 0;
+    user-select: none;
+    animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%,
+    100% {
+        transform: translateY(0);
+        rotate: 5deg;
+    }
+    50% {
+        transform: translateY(-20px);
+        rotate: 0deg;
+    }
+}
+
+
+/* =======================================
+   RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+
+/* Tablet & Smaller Laptops */
+
+@media (max-width: 992px) {
+    .bl-top-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 60px;
+    }
+    .bl-brand-col {
+        grid-column: span 2;
+        max-width: 100%;
+    }
+    .bl-subscribe {
+        max-width: 100%;
+    }
+    .bl-giant-title {
+        font-size: 18vw;
+        /* Adjusting giant text to fit tablet screens */
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .bl-footer {
+        padding: 50px 40px 30px;
+    }
+    .bl-top-grid {
+        gap: 40px;
+    }
+    .bl-giant-title {
+        font-size: 20vw;
+    }
+}
+
+
+/* Small Mobile Screens (Phones) */
+
+@media (max-width: 600px) {
+    .bl-footer-wrapper {
+        padding: 15px;
+    }
+    .bl-footer {
+        padding: 40px 25px 25px;
+        border-radius: 15px;
+        /* Thoda curve mobile pe bhi acha lagega */
+    }
+    .bl-top-grid {
+        grid-template-columns: 1fr;
+        /* Sab kuch ek ke neeche ek */
+        gap: 35px;
+        margin-bottom: 50px;
+    }
+    .bl-brand-col {
+        grid-column: span 1;
+    }
+    .bl-subscribe {
+        flex-direction: column;
+        /* Input aur button ko vertical karne ke liye */
+        width: 100%;
+    }
+    .bl-input {
+        width: 100%;
+    }
+    .bl-btn {
+        width: 100%;
+        padding: 15px 20px;
+        text-align: center;
+    }
+    .bl-socials {
+        justify-content: flex-start;
+        /* Social icons perfectly align ho jayen */
+    }
+    .bl-giant-title {
+        font-size: 24vw;
+        /* Giant title phone ki width ke hisaab se scale hogi */
+    }
+}
