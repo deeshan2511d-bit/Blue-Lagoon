@@ -1,0 +1,196 @@
+.aq-error-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-image: url('https://i.pinimg.com/originals/96/df/eb/96dfebd6e5c1dfdc33d0db454ac34f30.gif');
+    /* Yahan background image lagayein */
+    background-size: cover;
+    background-position: center;
+    background-color: #0d2833;
+    /* Fallback deep water color */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+
+/* Dark overlay to make text pop */
+
+.aq-error-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(4, 15, 22, 0.4);
+    z-index: 1;
+}
+
+.aq-error-content {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+
+/* 404 Text Styling */
+
+.aq-404-text {
+    position: absolute;
+    font-size: 35vw;
+    /* Massive text */
+    font-weight: 900;
+    color: #ffffff;
+    margin: 10% 0;
+    line-height: 1;
+    text-align: center;
+    user-select: none;
+    text-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+
+/* LAYER 1: Back Text */
+
+.aq-text-back {
+    z-index: 2;
+}
+
+
+/* LAYER 2: Turtle Image */
+
+.aq-turtle {
+    position: absolute;
+    z-index: 3;
+    width: 50vw;
+    /* Adjust based on your turtle image */
+    max-width: 600px;
+    top: 40%;
+    left: 45%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    /* Turtle angle */
+    filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.5));
+}
+
+
+/* LAYER 3: Front Text (The Magic) */
+
+.aq-text-front {
+    z-index: 4;
+    /* Yeh text ko 40 ke aadhey hisse tak hi dikhayega, jisse turtle '0' ke aage dikhega */
+    clip-path: polygon(0 0, 52% 0, 52% 100%, 0 100%);
+}
+
+
+/* Bottom Text Links */
+
+.aq-error-subtext {
+    position: relative;
+    z-index: 5;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: auto;
+    margin-bottom: 50px;
+    letter-spacing: 0.5px;
+}
+
+.aq-error-subtext a {
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 2px;
+    transition: all 0.3s ease;
+}
+
+.aq-error-subtext a:hover {
+    color: #00f2fe;
+    /* Neon Cyan hover */
+    border-bottom-color: #00f2fe;
+}
+
+
+/* Floating Bubbles Styling */
+
+.aq-bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+
+/* =======================================
+   RESPONSIVE QUERIES (TABLET & MOBILE)
+   ======================================= */
+
+
+/* Tablet & Smaller Laptops */
+
+@media (max-width: 992px) {
+    .aq-404-text {
+        font-size: 40vw;
+    }
+    .aq-turtle {
+        width: 60vw;
+        max-width: 500px;
+    }
+    .aq-error-subtext {
+        font-size: 18px;
+    }
+}
+
+
+/* Mobile Screens */
+
+@media (max-width: 768px) {
+    .aq-404-text {
+        font-size: 45vw;
+    }
+    .aq-turtle {
+        width: 70vw;
+        max-width: 400px;
+        top: 45%;
+        /* Mobile pe image thodi center karne ke liye */
+    }
+    .aq-text-front {
+        /* Mobile layout ke hisaab se clip-path adjust taake magic cut perfect lagay */
+        clip-path: polygon(0 0, 55% 0, 55% 100%, 0 100%);
+    }
+    .aq-error-subtext {
+        font-size: 16px;
+        padding: 0 20px;
+        text-align: center;
+        margin-bottom: 40px;
+    }
+}
+
+
+/* Small Mobile Screens (Phones) */
+
+@media (max-width: 480px) {
+    .aq-404-text {
+        font-size: 55vw;
+        /* Phones pe text proper width cover karega */
+        margin: 20%;
+    }
+    .aq-turtle {
+        width: 85vw;
+    }
+    .aq-error-subtext {
+        font-size: 15px;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+    .aq-error-subtext a {
+        display: inline-block;
+        margin-top: 5px;
+    }
+}
